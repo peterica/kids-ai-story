@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 탐험 이야기 — 어린이 AI 학습 20편</title>
+  <meta name="description" content="아이와 부모가 함께 읽는 어린이 AI 탐험 이야기 20편. AI의 역사부터 작동 원리, 에이전트까지 쉬운 이야기로 배워요.">
+  <meta name="theme-color" content="#FF7A4D">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <a class="skip-link" href="#content">본문으로 건너뛰기</a>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="학습 목차">
+      <div class="sidebar-head">
+        <a class="brand" href="#00" aria-label="AI 탐험 이야기 처음으로">
+          <span class="brand-mark" aria-hidden="true">🧭</span>
+          <span class="brand-text">
+            <span class="brand-title">AI 탐험 이야기</span>
+            <span class="brand-sub">어린이 AI 학습 레퍼런스 · 20편</span>
+          </span>
+        </a>
+        <button class="drawer-close" id="drawerClose" type="button" aria-label="목차 닫기">✕</button>
+      </div>
+      <nav class="toc" id="toc" aria-label="20편 목차"></nav>
+      <div class="sidebar-foot">
+        <a href="https://github.com/peterica/kids-ai-story" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <div class="main-col">
+      <header class="topbar" id="topbar">
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="목차 열기" aria-controls="sidebar" aria-expanded="false">
+          <span class="menu-bars" aria-hidden="true"></span>
+        </button>
+        <a class="topbar-brand" href="#00">
+          <span aria-hidden="true">🧭</span> AI 탐험 이야기
+        </a>
+        <span class="topbar-ep" id="topbarEp"></span>
+      </header>
+
+      <main class="content" id="content" tabindex="-1">
+        <article class="episode" aria-labelledby="epTitle">
+          <header class="episode-head">
+            <div class="episode-eyebrow">
+              <span class="ep-badge" id="epBadge">EP 00</span>
+              <span class="ep-group" id="epGroup"></span>
+              <span class="ep-guide" id="epGuide" hidden>설계 가이드</span>
+            </div>
+            <h1 class="episode-title" id="epTitle">불러오는 중…</h1>
+            <p class="episode-meta" id="epMeta"></p>
+          </header>
+
+          <section class="video-section" aria-label="이 편의 영상">
+            <div class="video-box" id="videoBox"></div>
+          </section>
+
+          <div class="article-body" id="articleBody"></div>
+
+          <nav class="episode-nav" id="episodeNav" aria-label="이전 편과 다음 편">
+            <div class="nav-slot" id="prevSlot"></div>
+            <div class="nav-slot" id="nextSlot"></div>
+          </nav>
+
+          <footer class="site-footer">
+            <p>🧭 <strong>AI 탐험 이야기</strong> — 아이와 함께 읽는 어린이 AI 학습 레퍼런스 20편</p>
+            <p class="footer-sub"><a href="#00">처음부터 다시 보기</a></p>
+          </footer>
+        </article>
+
+        <noscript>
+          <p class="noscript">이 페이지는 자바스크립트를 켜야 글과 영상이 보여요. 브라우저 설정에서 자바스크립트를 켜 주세요.</p>
+        </noscript>
+      </main>
+    </div>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
