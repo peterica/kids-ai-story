@@ -1,76 +1,129 @@
 /* ==========================================================================
-   패카스쿨 (Peca School) 허브 스타일 — 2026-12-23
-   브랜드 키트 v0.1 확정 Hex:
-   Cream #FCF9F4 · Ink Navy #243C54 · Peca Coral #FC6C54 · Spark Yellow #FCCC54
-   Sprout Mint #54CC9C · Leaf Deep #2F8F6B · Soft Peach #FFF1EA · Mist #6B7A89
+   패카스쿨 (Peca School) 허브 스타일 — v2 (2026-12-23)
+   확정 팔레트: 오크 우드 & 포레스트 그린 + 밝은 노란 별
+     Cream #FAF6F0 / #FCF9F4 · Oak Brown #8B5E3C · Dark Wood #3B2A1E
+     Forest Green #2F6F4E · Star Yellow #FFDF48
+     Tints #F3ECE2 · #E9F2EC · #FFF9DC · Mist #7A6A5C
    ※ css/styles.css 다음에 로드되어 기존 :root 토큰을 덮어쓴다.
    ========================================================================== */
 
 :root {
-  /* 패카스쿨 브랜드 팔레트 (brand-kit 확정 Hex 그대로) */
-  --peca-cream: #FCF9F4;
-  --peca-ink: #243C54;
-  --peca-coral: #FC6C54;
-  --peca-yellow: #FCCC54;
-  --peca-mint: #54CC9C;
-  --peca-leaf: #2F8F6B;
-  --peca-peach: #FFF1EA;
-  --peca-mist: #6B7A89;
+  /* 패카스쿨 v2 브랜드 팔레트 (확정 Hex 그대로) */
+  --peca-cream: #FAF6F0;
+  --peca-cream-2: #FCF9F4;
+  --peca-oak: #8B5E3C;
+  --peca-wood: #3B2A1E;
+  --peca-forest: #2F6F4E;
+  --peca-star: #FFDF48;
+  --peca-wood-soft: #F3ECE2;
+  --peca-sage-soft: #E9F2EC;
+  --peca-star-soft: #FFF9DC;
+  --peca-mist: #7A6A5C;
 
-  /* 기존 토큰을 브랜드 값으로 매핑 (파생값은 주석 참고) */
+  /* 기존 토큰을 v2 브랜드 값으로 매핑 (파생값은 주석 참고) */
   --bg: var(--peca-cream);
-  --ink: var(--peca-ink);
-  --ink-soft: #3D5268;      /* Ink Navy에서 파생 — 본문 보조 텍스트, Cream 대비 7.7:1 */
+  --surface: #FFFFFF;
+  --surface-soft: var(--peca-cream-2);
+  --ink: var(--peca-wood);
+  --ink-soft: #5E4A3A;      /* Dark Wood에서 파생 — 본문 보조 텍스트, Cream 대비 7.9:1 */
   --ink-muted: var(--peca-mist);
-  --line: #E8DFD2;          /* Cream에서 파생 */
-  --line-strong: #D9CDBB;
-  --brand: var(--peca-coral);
-  --brand-deep: #BE432D;    /* Coral에서 파생 — 작은 글씨·호버용, Peach 대비 4.7:1 */
-  --brand-soft: var(--peca-peach);
-  --sun: var(--peca-yellow);
-  --blue: var(--peca-coral);
-  --blue-soft: var(--peca-peach);
-  --blue-deep: var(--peca-ink);
-  --mint: var(--peca-mint);
-  --mint-soft: #E6F6EF;     /* Mint에서 파생 — 카드 배경 */
-  --shadow-card: 0 10px 30px rgba(36, 60, 84, 0.08);
-  --shadow-soft: 0 4px 14px rgba(36, 60, 84, 0.06);
+  --line: #E6DACB;
+  --line-strong: #D6C7B4;
+  --brand: var(--peca-oak);
+  --brand-deep: #6F4A2C;    /* Oak에서 파생 — 작은 글씨·호버용, Cream 대비 7.2:1 */
+  --brand-soft: var(--peca-wood-soft);
+  --sun: var(--peca-star);
+  --blue: var(--peca-oak);
+  --blue-soft: var(--peca-wood-soft);
+  --blue-deep: var(--peca-forest);
+  --mint: var(--peca-forest);
+  --mint-soft: var(--peca-sage-soft);
+  --violet: var(--peca-forest);
+  --violet-soft: var(--peca-sage-soft);
+  --shadow-card: 0 10px 30px rgba(59, 42, 30, 0.10);
+  --shadow-soft: 0 4px 14px rgba(59, 42, 30, 0.07);
 }
 
 body {
   background:
-    radial-gradient(circle at 8% -5%, var(--peca-peach) 0, transparent 42%),
-    radial-gradient(circle at 100% 0%, rgba(252, 204, 84, 0.16) 0, transparent 34%),
+    radial-gradient(circle at 8% -5%, var(--peca-wood-soft) 0, transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(255, 223, 72, 0.18) 0, transparent 34%),
     var(--peca-cream);
 }
 
-/* 기존 하드코딩 강조색을 브랜드 팔레트로 정리 */
+/* 기존 styles.css에 하드코딩된 강조색·본문색을 v2 팔레트로 정리 */
+.reading-progress > span {
+  background: linear-gradient(90deg, var(--peca-oak), var(--peca-star), var(--peca-forest));
+}
 .ep-badge {
-  background: var(--peca-coral);
-  color: var(--peca-ink);
-  box-shadow: 0 4px 12px rgba(252, 108, 84, 0.28);
+  background: var(--peca-oak);
+  color: var(--peca-cream-2);
+  box-shadow: 0 4px 12px rgba(139, 94, 60, 0.28);
 }
+.topbar-ep {
+  background: var(--peca-star-soft);
+  color: var(--peca-forest);
+}
+.toc-item:hover { background: var(--peca-cream); }
+.toc-item.is-active {
+  background: linear-gradient(90deg, var(--peca-sage-soft), var(--peca-cream));
+  color: var(--peca-wood);
+}
+.toc-item.is-active::before { background: var(--peca-forest); }
 .toc-item.is-active .toc-num {
-  background: var(--peca-coral);
-  color: var(--peca-ink);
+  background: var(--peca-forest);
+  color: var(--peca-cream-2);
 }
+.toc-num,
+.nav-num {
+  background: var(--peca-wood-soft);
+  color: var(--ink-soft);
+}
+.article-lead {
+  color: var(--peca-wood);
+  border-bottom-color: var(--line);
+}
+.article-body h2 { color: var(--peca-wood); }
+.article-body h3 { color: var(--peca-wood); }
 .article-body strong {
-  background: linear-gradient(180deg, transparent 60%, rgba(252, 204, 84, 0.55) 60%);
+  color: var(--peca-wood);
+  background: linear-gradient(180deg, transparent 60%, rgba(255, 223, 72, 0.6) 60%);
+}
+.article-body code {
+  color: var(--peca-forest);
+  background: var(--peca-sage-soft);
+  border-color: #CFE0D4;
 }
 .article-body blockquote {
-  background: var(--peca-peach);
-  border-left-color: var(--peca-mint);
-  color: var(--peca-ink);
+  background: var(--peca-sage-soft);
+  border-left-color: var(--peca-forest);
+  color: var(--peca-wood);
 }
 .article-body thead th {
-  background: var(--peca-peach);
-  color: var(--peca-ink);
-  border-bottom-color: var(--peca-mint);
+  background: var(--peca-wood-soft);
+  color: var(--peca-wood);
+  border-bottom-color: var(--peca-oak);
 }
-.nav-card:hover { border-color: var(--peca-coral); }
+.article-body a { color: var(--peca-forest); }
+.article-body li::marker { color: var(--peca-oak); }
+.article-body hr {
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 10px, transparent 10px 20px);
+}
+.nav-card:hover { border-color: var(--peca-oak); }
+.video-placeholder {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 223, 72, 0.28), transparent 46%),
+    radial-gradient(circle at 85% 82%, rgba(47, 111, 78, 0.12), transparent 48%),
+    linear-gradient(135deg, var(--peca-star-soft), var(--peca-sage-soft));
+  border: 2px dashed var(--line-strong);
+}
+.noscript {
+  background: var(--peca-wood-soft);
+  color: var(--peca-wood);
+}
 
 /* ---------- 로고(원본 PNG 1344×756의 여백을 CSS로 잘라 쓴다) ----------
-   실제 내용 영역: x 238~1105(폭 867), y 266~489(높이 223)
+   내용 영역: x 238~1105(폭 867), y 266~489(높이 223) — v2 로고(wood-1-oak-brightstar)도 동일
    → 감싸는 span 비율 867/223, img width 155.02%(=1344/867), left -27.45%, top -119.28% */
 .logo-crop,
 .brand-logo,
@@ -107,7 +160,7 @@ body {
 .topbar-name {
   font-size: 0.95rem;
   font-weight: 800;
-  color: var(--peca-ink);
+  color: var(--peca-wood);
   white-space: nowrap;
 }
 .hero-logo {
@@ -122,13 +175,13 @@ body {
   margin: 0 12px 8px;
   padding: 9px 11px;
   border-radius: 11px;
-  background: var(--peca-peach);
-  color: var(--peca-ink);
+  background: var(--peca-sage-soft);
+  color: var(--peca-wood);
   font-size: 0.84rem;
   font-weight: 800;
   line-height: 1.4;
 }
-.sidebar-home:hover { text-decoration: none; background: #FFE8DC; }
+.sidebar-home:hover { text-decoration: none; background: #DCEBDD; }
 
 /* ---------- 허브 히어로 ---------- */
 .hub-hero { padding: 14px 0 10px; }
@@ -139,8 +192,8 @@ body {
   margin: 0 0 10px;
   padding: 5px 12px;
   border-radius: 99px;
-  background: var(--peca-peach);
-  color: var(--peca-ink);
+  background: var(--peca-sage-soft);
+  color: var(--peca-wood);
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -149,7 +202,7 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--peca-coral);
+  background: var(--peca-forest);
 }
 .hero-title {
   margin: 0 0 12px;
@@ -157,11 +210,11 @@ body {
   font-weight: 800;
   line-height: 1.28;
   letter-spacing: -0.03em;
-  color: var(--peca-ink);
+  color: var(--peca-wood);
   word-break: keep-all;
 }
 .hero-title .hl {
-  background: linear-gradient(180deg, transparent 58%, rgba(252, 204, 84, 0.8) 58%);
+  background: linear-gradient(180deg, transparent 58%, rgba(255, 223, 72, 0.85) 58%);
   padding: 0 2px;
   border-radius: 2px;
 }
@@ -172,7 +225,7 @@ body {
   color: var(--ink-soft);
   word-break: keep-all;
 }
-.hero-brand strong { color: var(--peca-ink); font-weight: 800; }
+.hero-brand strong { color: var(--peca-wood); font-weight: 800; }
 .hero-story {
   margin: 0 0 18px;
   max-width: 44rem;
@@ -194,7 +247,7 @@ body {
   min-height: 50px;
   padding: 12px 24px;
   border-radius: 14px;
-  font-size: 1.18rem;      /* 18.9px 굵은 글씨 — Coral 배경 위 Ink Navy 4.0:1 은 큰 글씨 기준 통과 */
+  font-size: 1.14rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   text-decoration: none;
@@ -202,17 +255,17 @@ body {
 }
 .btn:hover { text-decoration: none; transform: translateY(-1px); }
 .btn-primary {
-  background: var(--peca-ink);
-  color: var(--peca-cream);
-  box-shadow: 0 8px 20px rgba(36, 60, 84, 0.22);
+  background: var(--peca-wood);
+  color: var(--peca-cream-2);
+  box-shadow: 0 8px 20px rgba(59, 42, 30, 0.22);
 }
-.btn-primary:hover { background: #1B2F44; color: var(--peca-cream); }
+.btn-primary:hover { background: #2A1D14; color: var(--peca-cream-2); }
 .btn-secondary {
-  background: var(--peca-coral);
-  color: var(--peca-ink);
-  box-shadow: 0 8px 20px rgba(252, 108, 84, 0.28);
+  background: var(--peca-forest);
+  color: var(--peca-cream-2);
+  box-shadow: 0 8px 20px rgba(47, 111, 78, 0.26);
 }
-.btn-secondary:hover { background: #F95B42; color: var(--peca-ink); }
+.btn-secondary:hover { background: #275C41; color: var(--peca-cream-2); }
 .hero-meta { margin: 0; font-size: 0.82rem; color: var(--peca-mist); }
 
 /* ---------- 오늘 저녁 10분 시작 키트 ---------- */
@@ -230,14 +283,14 @@ body {
   font-size: 0.8rem;
   font-weight: 800;
   letter-spacing: 0.02em;
-  color: var(--ink-soft);
+  color: var(--peca-forest);
 }
 .kit-title {
   margin: 0 0 8px;
   font-size: clamp(1.35rem, 3.6vw, 1.75rem);
   font-weight: 800;
   letter-spacing: -0.025em;
-  color: var(--peca-ink);
+  color: var(--peca-wood);
   word-break: keep-all;
 }
 .kit-lead {
@@ -246,6 +299,78 @@ body {
   line-height: 1.7;
   word-break: keep-all;
 }
+
+/* ---------- 투트랙 선택 카드 (v2 신규) ---------- */
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 0 0 14px;
+}
+.track-card {
+  padding: 15px 15px 14px;
+  border-radius: 16px;
+  border: 1px solid transparent;
+  background: var(--peca-wood-soft);
+}
+.track-card-a { background: var(--peca-sage-soft); border-color: #CFE0D4; }
+.track-card-b { background: var(--peca-wood-soft); border-color: #E0D1BF; }
+.track-card-c { background: var(--peca-star-soft); border-color: #EFE1A3; }
+.track-tag {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--peca-oak);
+  color: var(--peca-cream-2);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+}
+.track-card-a .track-tag { background: var(--peca-forest); }
+.track-card-c .track-tag { background: var(--peca-wood); }
+.track-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--peca-wood);
+  word-break: keep-all;
+}
+.track-card p {
+  margin: 0 0 6px;
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.track-card p:last-child { margin-bottom: 0; }
+.track-slogan {
+  font-weight: 700;
+  color: var(--peca-forest) !important;
+}
+.track-status {
+  display: inline-block;
+  margin: 2px 0 0;
+  padding: 1px 8px;
+  border-radius: 99px;
+  background: var(--peca-star-soft);
+  color: var(--peca-wood);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.track-note { font-size: 0.8rem !important; color: var(--peca-mist) !important; }
+.track-help {
+  margin: 0 0 18px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--peca-cream);
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
 .kit-steps {
   list-style: none;
   display: grid;
@@ -257,17 +382,17 @@ body {
 .kit-steps li {
   padding: 13px 14px;
   border-radius: 14px;
-  background: var(--peca-peach);
+  background: var(--peca-wood-soft);
 }
-.kit-steps li:nth-child(2) { background: #FFF7DE; }
-.kit-steps li:nth-child(3) { background: var(--mint-soft); }
+.kit-steps li:nth-child(2) { background: var(--peca-star-soft); }
+.kit-steps li:nth-child(3) { background: var(--peca-sage-soft); }
 .kit-time {
   display: inline-block;
   margin-bottom: 6px;
   padding: 2px 9px;
   border-radius: 99px;
-  background: var(--peca-ink);
-  color: var(--peca-cream);
+  background: var(--peca-wood);
+  color: var(--peca-cream-2);
   font-size: 0.72rem;
   font-weight: 800;
 }
@@ -275,7 +400,7 @@ body {
   display: block;
   margin-bottom: 4px;
   font-size: 0.98rem;
-  color: var(--peca-ink);
+  color: var(--peca-wood);
 }
 .kit-steps p {
   margin: 0;
@@ -300,7 +425,7 @@ body {
   margin: 0 0 6px;
   font-size: 1rem;
   font-weight: 800;
-  color: var(--peca-ink);
+  color: var(--peca-wood);
   letter-spacing: -0.015em;
 }
 .kit-card p {
@@ -328,18 +453,18 @@ body {
   min-height: 42px;
   padding: 9px 16px;
   border-radius: 12px;
-  background: var(--peca-mint);
-  color: var(--peca-ink);
+  background: var(--peca-forest);
+  color: var(--peca-cream-2);
   font-size: 0.92rem;
   font-weight: 800;
   text-decoration: none;
 }
-.kit-download:hover { background: #3FBF8C; color: var(--peca-ink); text-decoration: none; }
+.kit-download:hover { background: #275C41; color: var(--peca-cream-2); text-decoration: none; }
 .kit-card-wide .kit-download {
-  background: var(--peca-ink);
-  color: var(--peca-cream);
+  background: var(--peca-wood);
+  color: var(--peca-cream-2);
 }
-.kit-card-wide .kit-download:hover { background: #1B2F44; }
+.kit-card-wide .kit-download:hover { background: #2A1D14; }
 .prompt-box {
   margin-top: 8px;
   border: 1px solid var(--line);
@@ -352,11 +477,11 @@ body {
   padding: 9px 12px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--peca-ink);
+  color: var(--peca-wood);
   list-style: none;
 }
 .prompt-box summary::-webkit-details-marker { display: none; }
-.prompt-box summary::after { content: "＋"; float: right; color: var(--peca-leaf); }
+.prompt-box summary::after { content: "＋"; float: right; color: var(--peca-oak); }
 .prompt-box[open] summary::after { content: "－"; }
 .prompt-box pre {
   margin: 0;
@@ -369,6 +494,7 @@ body {
   white-space: pre-wrap;
   word-break: break-word;
 }
+.prompt-box + .prompt-box { margin-top: 6px; }
 .kit-more {
   margin: 14px 0 0;
   font-size: 0.85rem;
@@ -382,13 +508,14 @@ body {
   width: 176px;
   margin: 0 auto 8px;
 }
-.footer-slogan { font-weight: 700; color: var(--peca-ink); }
+.footer-slogan { font-weight: 700; color: var(--peca-wood); }
 .footer-links { line-height: 1.9; word-break: break-word; }
 .footer-links a { color: var(--ink-soft); }
 
 /* ---------- 모바일 ---------- */
 @media (max-width: 767px) {
   .starter-kit { padding: 18px 14px 16px; border-radius: 18px; }
+  .track-grid { grid-template-columns: 1fr; }
   .kit-steps { grid-template-columns: 1fr; }
   .kit-grid { grid-template-columns: 1fr; }
   .hero-cta .btn { flex: 1 1 100%; }
