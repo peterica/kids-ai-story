@@ -157,6 +157,8 @@
     state.currentId = null;
     els.hub.hidden = false;
     els.episode.hidden = true;
+    // 숨긴 편의 영상이 뒤에서 계속 재생되지 않도록 플레이어를 비운다. (편을 다시 열면 renderVideo가 새로 만든다)
+    els.videoBox.replaceChildren();
     document.body.classList.add('is-hub');
     els.topbarEp.hidden = true;
     els.toc.querySelectorAll('.toc-item.is-active').forEach((link) => {
