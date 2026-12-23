@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="패카스쿨">
+  <rect width="64" height="64" rx="16" fill="#FC6C54"/>
+  <path d="M12 31c7-3.6 13-3.6 19 0v20c-6-3.6-12-3.6-19 0V31Z" fill="#FCF9F4"/>
+  <path d="M52 31c-7-3.6-13-3.6-19 0v20c6-3.6 12-3.6 19 0V31Z" fill="#FCF9F4"/>
+  <path d="M32 37V23" stroke="#54CC9C" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M32 28c-1.6-5.4-6.4-8-10.6-6.4 0 4.8 4.2 8.4 10.6 6.4Z" fill="#54CC9C"/>
+  <path d="M32 25c1.3-4.8 5.4-7.4 9.6-6 0 4.5-3.8 7.7-9.6 6Z" fill="#54CC9C"/>
+  <path d="M47 10l1.9 4.4L53 16l-4.1 1.6L47 22l-1.9-4.4L41 16l4.1-1.6L47 10Z" fill="#FCCC54"/>
+</svg>

@@ -1,0 +1,400 @@
+/* ==========================================================================
+   패카스쿨 (Peca School) 허브 스타일 — 2026-12-23
+   브랜드 키트 v0.1 확정 Hex:
+   Cream #FCF9F4 · Ink Navy #243C54 · Peca Coral #FC6C54 · Spark Yellow #FCCC54
+   Sprout Mint #54CC9C · Leaf Deep #2F8F6B · Soft Peach #FFF1EA · Mist #6B7A89
+   ※ css/styles.css 다음에 로드되어 기존 :root 토큰을 덮어쓴다.
+   ========================================================================== */
+
+:root {
+  /* 패카스쿨 브랜드 팔레트 (brand-kit 확정 Hex 그대로) */
+  --peca-cream: #FCF9F4;
+  --peca-ink: #243C54;
+  --peca-coral: #FC6C54;
+  --peca-yellow: #FCCC54;
+  --peca-mint: #54CC9C;
+  --peca-leaf: #2F8F6B;
+  --peca-peach: #FFF1EA;
+  --peca-mist: #6B7A89;
+
+  /* 기존 토큰을 브랜드 값으로 매핑 (파생값은 주석 참고) */
+  --bg: var(--peca-cream);
+  --ink: var(--peca-ink);
+  --ink-soft: #3D5268;      /* Ink Navy에서 파생 — 본문 보조 텍스트, Cream 대비 7.7:1 */
+  --ink-muted: var(--peca-mist);
+  --line: #E8DFD2;          /* Cream에서 파생 */
+  --line-strong: #D9CDBB;
+  --brand: var(--peca-coral);
+  --brand-deep: #BE432D;    /* Coral에서 파생 — 작은 글씨·호버용, Peach 대비 4.7:1 */
+  --brand-soft: var(--peca-peach);
+  --sun: var(--peca-yellow);
+  --blue: var(--peca-coral);
+  --blue-soft: var(--peca-peach);
+  --blue-deep: var(--peca-ink);
+  --mint: var(--peca-mint);
+  --mint-soft: #E6F6EF;     /* Mint에서 파생 — 카드 배경 */
+  --shadow-card: 0 10px 30px rgba(36, 60, 84, 0.08);
+  --shadow-soft: 0 4px 14px rgba(36, 60, 84, 0.06);
+}
+
+body {
+  background:
+    radial-gradient(circle at 8% -5%, var(--peca-peach) 0, transparent 42%),
+    radial-gradient(circle at 100% 0%, rgba(252, 204, 84, 0.16) 0, transparent 34%),
+    var(--peca-cream);
+}
+
+/* 기존 하드코딩 강조색을 브랜드 팔레트로 정리 */
+.ep-badge {
+  background: var(--peca-coral);
+  color: var(--peca-ink);
+  box-shadow: 0 4px 12px rgba(252, 108, 84, 0.28);
+}
+.toc-item.is-active .toc-num {
+  background: var(--peca-coral);
+  color: var(--peca-ink);
+}
+.article-body strong {
+  background: linear-gradient(180deg, transparent 60%, rgba(252, 204, 84, 0.55) 60%);
+}
+.article-body blockquote {
+  background: var(--peca-peach);
+  border-left-color: var(--peca-mint);
+  color: var(--peca-ink);
+}
+.article-body thead th {
+  background: var(--peca-peach);
+  color: var(--peca-ink);
+  border-bottom-color: var(--peca-mint);
+}
+.nav-card:hover { border-color: var(--peca-coral); }
+
+/* ---------- 로고(원본 PNG 1344×756의 여백을 CSS로 잘라 쓴다) ----------
+   실제 내용 영역: x 238~1105(폭 867), y 266~489(높이 223)
+   → 감싸는 span 비율 867/223, img width 155.02%(=1344/867), left -27.45%, top -119.28% */
+.logo-crop,
+.brand-logo,
+.topbar-logo {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 867 / 223;
+  flex: none;
+}
+.logo-crop img,
+.brand-logo img,
+.topbar-logo img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  width: 155.02%;
+  left: -27.45%;
+  top: -119.28%;
+}
+.brand-logo { width: 132px; }
+.topbar-logo { width: 92px; }
+.brand-stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.brand-stacked .brand-sub {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.45;
+}
+.topbar-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--peca-ink);
+  white-space: nowrap;
+}
+.hero-logo {
+  width: min(320px, 78vw);
+  margin: 0 0 6px;
+}
+
+/* ---------- 사이드바 허브 링크 ---------- */
+.sidebar-home {
+  display: flex;
+  align-items: center;
+  margin: 0 12px 8px;
+  padding: 9px 11px;
+  border-radius: 11px;
+  background: var(--peca-peach);
+  color: var(--peca-ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.sidebar-home:hover { text-decoration: none; background: #FFE8DC; }
+
+/* ---------- 허브 히어로 ---------- */
+.hub-hero { padding: 14px 0 10px; }
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  background: var(--peca-peach);
+  color: var(--peca-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.hero-kicker::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--peca-coral);
+}
+.hero-title {
+  margin: 0 0 12px;
+  font-size: clamp(1.9rem, 5.4vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+  color: var(--peca-ink);
+  word-break: keep-all;
+}
+.hero-title .hl {
+  background: linear-gradient(180deg, transparent 58%, rgba(252, 204, 84, 0.8) 58%);
+  padding: 0 2px;
+  border-radius: 2px;
+}
+.hero-brand {
+  margin: 0 0 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.hero-brand strong { color: var(--peca-ink); font-weight: 800; }
+.hero-story {
+  margin: 0 0 18px;
+  max-width: 44rem;
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 12px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-size: 1.18rem;      /* 18.9px 굵은 글씨 — Coral 배경 위 Ink Navy 4.0:1 은 큰 글씨 기준 통과 */
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btn:hover { text-decoration: none; transform: translateY(-1px); }
+.btn-primary {
+  background: var(--peca-ink);
+  color: var(--peca-cream);
+  box-shadow: 0 8px 20px rgba(36, 60, 84, 0.22);
+}
+.btn-primary:hover { background: #1B2F44; color: var(--peca-cream); }
+.btn-secondary {
+  background: var(--peca-coral);
+  color: var(--peca-ink);
+  box-shadow: 0 8px 20px rgba(252, 108, 84, 0.28);
+}
+.btn-secondary:hover { background: #F95B42; color: var(--peca-ink); }
+.hero-meta { margin: 0; font-size: 0.82rem; color: var(--peca-mist); }
+
+/* ---------- 오늘 저녁 10분 시작 키트 ---------- */
+.starter-kit {
+  margin: 30px 0 8px;
+  scroll-margin-top: 64px;
+  padding: 24px 20px 22px;
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-card);
+}
+.kit-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+.kit-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.35rem, 3.6vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--peca-ink);
+  word-break: keep-all;
+}
+.kit-lead {
+  margin: 0 0 16px;
+  color: var(--ink-soft);
+  line-height: 1.7;
+  word-break: keep-all;
+}
+.kit-steps {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 0;
+}
+.kit-steps li {
+  padding: 13px 14px;
+  border-radius: 14px;
+  background: var(--peca-peach);
+}
+.kit-steps li:nth-child(2) { background: #FFF7DE; }
+.kit-steps li:nth-child(3) { background: var(--mint-soft); }
+.kit-time {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 9px;
+  border-radius: 99px;
+  background: var(--peca-ink);
+  color: var(--peca-cream);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.kit-steps strong {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.98rem;
+  color: var(--peca-ink);
+}
+.kit-steps p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.kit-steps code { font-size: 0.82em; }
+.kit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.kit-card {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--peca-cream);
+  border: 1px solid var(--line);
+}
+.kit-card h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--peca-ink);
+  letter-spacing: -0.015em;
+}
+.kit-card p {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+.kit-card code { font-size: 0.85em; }
+.kit-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+}
+.kit-links a,
+.kit-more a { font-weight: 700; }
+.kit-download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  background: var(--peca-mint);
+  color: var(--peca-ink);
+  font-size: 0.92rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+.kit-download:hover { background: #3FBF8C; color: var(--peca-ink); text-decoration: none; }
+.kit-card-wide .kit-download {
+  background: var(--peca-ink);
+  color: var(--peca-cream);
+}
+.kit-card-wide .kit-download:hover { background: #1B2F44; }
+.prompt-box {
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+.prompt-box summary {
+  cursor: pointer;
+  padding: 9px 12px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--peca-ink);
+  list-style: none;
+}
+.prompt-box summary::-webkit-details-marker { display: none; }
+.prompt-box summary::after { content: "＋"; float: right; color: var(--peca-leaf); }
+.prompt-box[open] summary::after { content: "－"; }
+.prompt-box pre {
+  margin: 0;
+  padding: 10px 12px;
+  border-top: 1px solid var(--line);
+  background: var(--peca-cream);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.kit-more {
+  margin: 14px 0 0;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  word-break: keep-all;
+}
+
+/* ---------- 푸터 ---------- */
+.footer-logo {
+  width: 176px;
+  margin: 0 auto 8px;
+}
+.footer-slogan { font-weight: 700; color: var(--peca-ink); }
+.footer-links { line-height: 1.9; word-break: break-word; }
+.footer-links a { color: var(--ink-soft); }
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 767px) {
+  .starter-kit { padding: 18px 14px 16px; border-radius: 18px; }
+  .kit-steps { grid-template-columns: 1fr; }
+  .kit-grid { grid-template-columns: 1fr; }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .brand-logo { width: 116px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

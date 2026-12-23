@@ -14,8 +14,8 @@
   ];
 
   const VIDEO_ID_RE = /^[A-Za-z0-9_-]{6,20}$/;
-  const SITE_TITLE = 'AI 탐험 이야기';
-  const HOME_TITLE = 'AI 탐험 이야기 — 어린이 AI 학습 20편';
+  const SITE_TITLE = '패카스쿨 | Peca School';
+  const HOME_TITLE = '패카스쿨 | Peca School — AI를 배우고, AI랑 영어로 떠드는 매일 10분';
 
   const state = {
     episodes: [],
@@ -43,6 +43,8 @@
     topbarEp: document.getElementById('topbarEp'),
     progressBar: document.getElementById('progressBar'),
     content: document.getElementById('content'),
+    hub: document.getElementById('hub'),
+    episode: document.getElementById('episode'),
   };
 
   function esc(value) {
@@ -125,19 +127,54 @@
   }
 
   function renderFromHash(isNavigation) {
-    let id = resolveHashId();
-    if (!id) {
-      // 첫 방문이거나 알 수 없는 해시면 첫 편을 보여 준다.
-      // 편 전환 중에는 #content 같은 다른 앵커 해시를 무시하고 현재 편을 유지한다.
-      if (state.currentId) return;
-      id = state.order[0];
+    const id = resolveHashId();
+    if (id) {
+      const ep = state.byId.get(id);
+      if (!ep) return;
+      showEpisode(ep, isNavigation);
+      closeDrawer();
+      return;
     }
 
-    const ep = state.byId.get(id);
-    if (!ep) return;
+    const raw = window.location.hash.replace(/^#/, '').trim();
+    const isHubAnchor = raw === '' || raw === 'hub' || raw === 'starter-kit';
+    // 편을 읽는 중에는 '#content' 같은 보조 앵커 해시로 편 화면을 벗어나지 않는다.
+    if (!isHubAnchor && state.currentId) return;
 
-    renderEpisode(ep, isNavigation);
+    showHub(raw, Boolean(state.currentId));
     closeDrawer();
+  }
+
+  function showEpisode(ep, animate) {
+    els.hub.hidden = true;
+    els.episode.hidden = false;
+    document.body.classList.remove('is-hub');
+    els.topbarEp.hidden = false;
+    renderEpisode(ep, animate);
+  }
+
+  function showHub(anchor, fromEpisode) {
+    state.currentId = null;
+    els.hub.hidden = false;
+    els.episode.hidden = true;
+    document.body.classList.add('is-hub');
+    els.topbarEp.hidden = true;
+    els.toc.querySelectorAll('.toc-item.is-active').forEach((link) => {
+      link.classList.remove('is-active');
+      link.removeAttribute('aria-current');
+    });
+    document.title = HOME_TITLE;
+
+    if (anchor && anchor !== 'hub') {
+      const target = document.getElementById(anchor);
+      if (target) {
+        window.requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    } else if (fromEpisode) {
+      window.scrollTo(0, 0);
+    }
   }
 
   function setupSkipLink() {
@@ -247,8 +284,7 @@
     renderVideo(ep);
     renderNav(index, total);
 
-    document.title =
-      index === 0 ? HOME_TITLE : `${ep.number}. ${ep.title} — ${SITE_TITLE}`;
+    document.title = `${ep.number}. ${ep.title} — ${SITE_TITLE}`;
 
     markActiveToc(ep.id);
 
