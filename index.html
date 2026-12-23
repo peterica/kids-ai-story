@@ -3,11 +3,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI 탐험 이야기 — 어린이 AI 학습 20편</title>
-  <meta name="description" content="아이와 부모가 함께 읽는 어린이 AI 탐험 이야기 20편. AI의 역사부터 작동 원리, 에이전트까지 쉬운 이야기로 배워요.">
-  <meta name="theme-color" content="#FF7A4D">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <title>패카스쿨 | Peca School — AI를 배우고, AI랑 영어로 떠드는 매일 10분</title>
+  <meta name="description" content="세 아이 아빠가 우리 집에서 먼저 굴려 본 AI × 영어 프리토킹 홈스쿨, 패카스쿨. 어린이 AI 탐험 이야기 20편과 GPT 지식 파일, 아이별 영어 프리토킹 프롬프트, 부모용 1장 체크리스트를 무료 스타터 키트로 드려요.">
+  <meta name="theme-color" content="#FCF9F4">
+  <link rel="canonical" href="https://peterica.github.io/kids-ai-story/">
+  <link rel="icon" href="./assets/peca-school-favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="패카스쿨 | Peca School">
+  <meta property="og:title" content="패카스쿨 | Peca School — AI를 배우고, AI랑 영어로 떠드는 매일 10분">
+  <meta property="og:description" content="세 아이 아빠가 직접 만든 어린이 AI 20편 × GPT 영어 프리토킹. 오늘 저녁 10분, 무료 스타터 키트로 바로 시작해 보세요.">
+  <meta property="og:url" content="https://peterica.github.io/kids-ai-story/">
+  <meta property="og:image" content="https://peterica.github.io/kids-ai-story/assets/peca-school-logo.png">
+  <meta property="og:image:width" content="1344">
+  <meta property="og:image:height" content="756">
+  <meta property="og:image:alt" content="패카스쿨 Peca School 로고 — 말풍선과 펼친 책, 새싹, 반짝이 별">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="패카스쿨 | Peca School">
+  <meta name="twitter:description" content="AI를 배우고, AI랑 영어로 떠드는 매일 10분 — 어린이 AI 20편 무료 스타터 키트">
+  <meta name="twitter:image" content="https://peterica.github.io/kids-ai-story/assets/peca-school-logo.png">
   <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="./css/peca-school.css">
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -17,15 +32,13 @@
   <div class="app">
     <aside class="sidebar" id="sidebar" aria-label="학습 목차">
       <div class="sidebar-head">
-        <a class="brand" href="#00" aria-label="AI 탐험 이야기 처음으로">
-          <span class="brand-mark" aria-hidden="true">🧭</span>
-          <span class="brand-text">
-            <span class="brand-title">AI 탐험 이야기</span>
-            <span class="brand-sub">어린이 AI 학습 레퍼런스 · 20편</span>
-          </span>
+        <a class="brand brand-stacked" href="#hub" aria-label="패카스쿨 허브로">
+          <span class="brand-logo"><img src="./assets/peca-school-logo.png" alt="패카스쿨 Peca School" width="1344" height="756"></span>
+          <span class="brand-sub">패카스쿨 · AI를 배우고, AI랑 영어로 떠드는 매일 10분</span>
         </a>
         <button class="drawer-close" id="drawerClose" type="button" aria-label="목차 닫기">✕</button>
       </div>
+      <a class="sidebar-home" href="#hub">← 허브 · 오늘 저녁 10분 시작 키트</a>
       <nav class="toc" id="toc" aria-label="20편 목차"></nav>
       <div class="sidebar-foot">
         <a href="https://github.com/peterica/kids-ai-story" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
@@ -38,14 +51,70 @@
         <button class="menu-btn" id="menuBtn" type="button" aria-label="목차 열기" aria-controls="sidebar" aria-expanded="false">
           <span class="menu-bars" aria-hidden="true"></span>
         </button>
-        <a class="topbar-brand" href="#00">
-          <span aria-hidden="true">🧭</span> AI 탐험 이야기
+        <a class="topbar-brand" href="#hub" aria-label="패카스쿨 허브로">
+          <span class="topbar-logo"><img src="./assets/peca-school-logo.png" alt="" width="1344" height="756"></span>
+          <span class="topbar-name">패카스쿨</span>
         </a>
         <span class="topbar-ep" id="topbarEp"></span>
       </header>
 
       <main class="content" id="content" tabindex="-1">
-        <article class="episode" aria-labelledby="epTitle">
+        <div class="hub" id="hub">
+          <section class="hub-hero" aria-labelledby="heroTitle">
+            <span class="logo-crop hero-logo"><img src="./assets/peca-school-logo.png" alt="패카스쿨 Peca School" width="1344" height="756"></span>
+            <p class="hero-kicker">우리 아이 첫 AI × 영어 프리토킹 스쿨</p>
+            <h1 class="hero-title" id="heroTitle">AI를 배우고,<br>AI랑 영어로 <span class="hl">떠드는 매일 10분</span></h1>
+            <p class="hero-brand"><strong>패카스쿨</strong> Peca School — 세 아이 아빠가 우리 집에서 먼저 굴려 본 AI × 영어 홈스쿨</p>
+            <p class="hero-story">집에 아이가 셋 있습니다. AI가 당연한 세상에서 아이들이 AI를 ‘마법 상자’로만 받아들이지 않았으면 해서, 『어린이 AI 탐험 이야기』 20편을 직접 쓰고 영상으로 만들었습니다. 매일 아침 GPT와 영어로 떠드는 아이들에게 그날 배운 AI 이야기를 얹어 주니, AI를 이해하는 힘과 영어로 말하는 힘이 한 루틴에서 함께 자랐습니다.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="#00">오늘 1편 보기</a>
+              <a class="btn btn-secondary" href="#starter-kit">10분 시작 키트</a>
+            </div>
+            <p class="hero-meta">무료 스타터 키트 · 설치·결제·회원가입 없이 오늘 저녁 바로 시작해요</p>
+          </section>
+
+          <section class="starter-kit" id="starter-kit" aria-labelledby="kitTitle">
+            <p class="kit-eyebrow">무료 스타터 키트 · v1.0</p>
+            <h2 class="kit-title" id="kitTitle">오늘 저녁 10분 시작 키트</h2>
+            <p class="kit-lead">설치도, 결제도, 회원가입도 없습니다. 링크를 열고 오늘 저녁 10분만 아이와 같이 앉아 보세요.</p>
+            <ol class="kit-steps">
+              <li><span class="kit-time">0~3분</span><strong>1편 함께 보기</strong><p>20편 중 오늘 볼 1편을 웹페이지에서 같이 봐요. 부모는 설명하지 않아요.</p></li>
+              <li><span class="kit-time">3~8분</span><strong>GPT 영어 프리토킹</strong><p>오늘 편을 주제로 영어 2~3턴. <code>Why was it needed?</code> → <code>How did they solve it?</code></p></li>
+              <li><span class="kit-time">8~10분</span><strong>한 줄 칭찬·마무리</strong><p>아이가 자기 말로 한 문장. 오늘 한 말을 체크리스트에 한 줄 적어요.</p></li>
+            </ol>
+            <div class="kit-grid">
+              <article class="kit-card">
+                <h3>① 20편 영상·웹페이지</h3>
+                <p>『어린이 AI 탐험 이야기』 20편을 한 페이지에서 글과 영상으로 봐요.</p>
+                <ul class="kit-links">
+                  <li><a href="#00">웹페이지에서 1편부터 보기</a></li>
+                  <li><a href="https://www.youtube.com/playlist?list=PLG06tflfoh14" target="_blank" rel="noopener">유튜브 본편 재생목록 (20편) ↗</a></li>
+                  <li><a href="https://www.youtube.com/playlist?list=PLBVgXhQVD_SM" target="_blank" rel="noopener">유튜브 쇼츠 재생목록 (9편) ↗</a></li>
+                </ul>
+              </article>
+              <article class="kit-card">
+                <h3>② GPT 지식 파일 (20편 통합)</h3>
+                <p>ChatGPT 프로젝트·Custom GPT의 <code>Knowledge</code>에 파일 1개만 올리면 20편 내용을 GPT가 알고 대화해요.</p>
+                <a class="kit-download" href="./assets/gpt-knowledge-kids-ai-20.md" download>GPT 지식 파일 내려받기 (.md)</a>
+              </article>
+              <article class="kit-card">
+                <h3>③ 아이별 영어 프리토킹 프롬프트 3종</h3>
+                <p>아이 나이에 맞는 프롬프트 하나를 ChatGPT 맞춤 지침에 붙여넣어요.</p>
+                <details class="prompt-box"><summary>첫째 · 초등 5학년 프롬프트</summary><pre><code><!-- 첫째 프롬프트 원문은 아직 저장소에 없음. 서동억 님이 전달한 원문을 이 자리에 그대로 붙여넣을 것. 추측해서 쓰지 말 것. --></code></pre></details>
+                <details class="prompt-box"><summary>둘째 · 초등 저학년 프롬프트</summary><pre><code><!-- 둘째 프롬프트 원문은 아직 저장소에 없음. 서동억 님이 전달한 원문을 이 자리에 그대로 붙여넣을 것. 추측해서 쓰지 말 것. --></code></pre></details>
+                <details class="prompt-box"><summary>셋째 · 7세 프롬프트</summary><pre><code><!-- 셋째 프롬프트 원문은 아직 저장소에 없음. 서동억 님이 전달한 원문을 이 자리에 그대로 붙여넣을 것. 추측해서 쓰지 말 것. --></code></pre></details>
+              </article>
+              <article class="kit-card kit-card-wide">
+                <h3>④ 부모용 1장 체크리스트 (A4 PDF)</h3>
+                <p>0~10분 3단계 루틴, 오늘의 기록, 칭찬 문장, 이번 주 7일 스탬프가 한 장에 들어 있어요.</p>
+                <a class="kit-download" href="./assets/peca-school-parent-checklist.pdf" download>부모용 1장 체크리스트 PDF 받기</a>
+              </article>
+            </div>
+            <p class="kit-more">패카스쿨을 만든 이유와 집에서 써 본 기록은 티스토리 <a href="https://peterica.tistory.com/1139" target="_blank" rel="noopener">패카스쿨 소개 글 (peterica.tistory.com/1139) ↗</a>에 있어요. 유튜브 <a href="https://www.youtube.com/@ilovefranofm" target="_blank" rel="noopener">@ilovefranofm ↗</a></p>
+          </section>
+        </div>
+
+        <article class="episode" id="episode" hidden aria-labelledby="epTitle">
           <header class="episode-head">
             <div class="episode-eyebrow">
               <span class="ep-badge" id="epBadge">EP 00</span>
@@ -68,8 +137,15 @@
           </nav>
 
           <footer class="site-footer">
-            <p>🧭 <strong>AI 탐험 이야기</strong> — 아이와 함께 읽는 어린이 AI 학습 레퍼런스 20편</p>
-            <p class="footer-sub"><a href="#00">처음부터 다시 보기</a></p>
+            <span class="logo-crop footer-logo"><img src="./assets/peca-school-logo.png" alt="패카스쿨 Peca School" width="1344" height="756" loading="lazy"></span>
+            <p><strong>패카스쿨 (Peca School)</strong> — 세 아이 아빠가 우리 집에서 먼저 굴려 본 AI × 영어 홈스쿨</p>
+            <p class="footer-slogan">AI를 배우고, AI랑 영어로 떠드는 매일 10분</p>
+            <p class="footer-links">
+              <a href="#hub">허브</a> ·
+              <a href="https://peterica.github.io/kids-ai-story/">peterica.github.io/kids-ai-story</a> ·
+              <a href="https://www.youtube.com/@ilovefranofm" target="_blank" rel="noopener">유튜브 @ilovefranofm</a> ·
+              <a href="https://peterica.tistory.com/1139" target="_blank" rel="noopener">티스토리 peterica.tistory.com/1139</a>
+            </p>
           </footer>
         </article>
 
