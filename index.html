@@ -23,6 +23,7 @@
   <meta name="twitter:image" content="https://peterica.github.io/kids-ai-story/assets/peca-school-logo.png?v=2">
   <link rel="stylesheet" href="./css/styles.css">
   <link rel="stylesheet" href="./css/peca-school.css">
+  <link rel="stylesheet" href="./css/worksheets.css">
 </head>
 <body>
   <div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div>
@@ -39,6 +40,7 @@
         <button class="drawer-close" id="drawerClose" type="button" aria-label="목차 닫기">✕</button>
       </div>
       <a class="sidebar-home" href="#hub">← 허브 · 오늘 저녁 10분 시작 키트</a>
+      <button class="sidebar-ws" id="wsSidebarBtn" type="button">📝 학습지 · 스티커 도장판</button>
       <nav class="toc" id="toc" aria-label="20편 목차"></nav>
       <div class="sidebar-foot">
         <a href="https://github.com/peterica/kids-ai-story" target="_blank" rel="noopener">GitHub 저장소 ↗</a>
@@ -56,6 +58,7 @@
           <span class="topbar-name">패카스쿨</span>
         </a>
         <span class="topbar-ep" id="topbarEp"></span>
+        <button class="ws-top-btn" id="wsTopBtn" type="button" aria-label="웹 학습지 열기">📝 학습지</button>
       </header>
 
       <main class="content" id="content" tabindex="-1">
@@ -170,6 +173,14 @@
                 <p>오늘의 트랙 선택, 0~10분 3단계 루틴, 오늘의 기록, 칭찬 문장, 이번 주 7일 스탬프가 한 장에 들어 있어요.</p>
                 <a class="kit-download" href="./assets/peca-school-parent-checklist.pdf?v=2" download>부모용 1장 체크리스트 PDF v2 받기</a>
               </article>
+              <article class="kit-card kit-card-wide" id="ws-kit">
+                <h3>⑤ 인터랙티브 웹 학습지 (퀴즈 · 말하기 미션 · 별 모으기)</h3>
+                <p>20편 × 3레벨(<strong>Lv.1 새싹 (7세·예비초)</strong> · <strong>Lv.2 줄기 (초등 저학년)</strong> · <strong>Lv.3 열매 (초등 고학년)</strong>) × 3문항. 트랙 A 한국어 말하기 미션과 트랙 B 영어 표현을 체크하고, 3문항을 마치면 밝은 노란 별과 스티커가 20편 도장판에 붙어요. 이름 없이 <strong>별1 · 별2 · 별3</strong> 프로필로 아이별 진도를 이 기기 브라우저에만 저장해요(서버 전송 없음).</p>
+                <div class="ws-hub-actions">
+                  <button class="kit-download ws-hub-board-btn" id="wsHubBoardBtn" type="button">📝 스티커 도장판 열기</button>
+                  <a class="kit-download ws-hub-link" href="#00">1편부터 학습지 풀기</a>
+                </div>
+              </article>
             </div>
             <p class="kit-more">패카스쿨을 만든 이유와 집에서 써 본 기록은 티스토리 <a href="https://peterica.tistory.com/1139" target="_blank" rel="noopener">패카스쿨 소개 글 (peterica.tistory.com/1139) ↗</a>에 있어요. 유튜브 <a href="https://www.youtube.com/@ilovefranofm" target="_blank" rel="noopener">@ilovefranofm ↗</a></p>
           </section>
@@ -184,6 +195,10 @@
             </div>
             <h1 class="episode-title" id="epTitle">불러오는 중…</h1>
             <p class="episode-meta" id="epMeta"></p>
+            <div class="ws-entry-row">
+              <button class="ws-open-btn" id="wsEpisodeBtn" type="button">📝 이 편 학습지 풀기</button>
+              <span class="ws-entry-hint">퀴즈 3문항 · 말하기 미션 · 별 모으기</span>
+            </div>
           </header>
 
           <section class="video-section" aria-label="이 편의 영상">
@@ -217,6 +232,20 @@
     </div>
   </div>
 
+  <div class="ws-overlay" id="wsOverlay" hidden>
+    <div class="ws-sheet" id="wsSheet" role="dialog" aria-modal="true" aria-labelledby="wsSheetHeading" tabindex="-1">
+      <div class="ws-sheet-head">
+        <div class="ws-sheet-titles">
+          <p class="ws-sheet-eyebrow" id="wsSheetEyebrow">패카스쿨 웹 학습지</p>
+          <h2 class="ws-sheet-heading" id="wsSheetHeading">학습지</h2>
+        </div>
+        <button class="ws-close-btn" id="wsCloseBtn" type="button" aria-label="학습지 닫기">✕</button>
+      </div>
+      <div class="ws-sheet-body" id="wsSheetBody"></div>
+    </div>
+  </div>
+  <div class="ws-print" id="wsPrint" aria-hidden="true"></div>
   <script src="./js/app.js"></script>
+  <script src="./js/worksheets.js"></script>
 </body>
 </html>
