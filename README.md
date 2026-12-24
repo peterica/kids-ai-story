@@ -19,6 +19,9 @@
 | `assets/peca-school-favicon.svg` | 파비콘 |
 | `assets/peca-school-parent-checklist.pdf` | 부모용 1장 체크리스트 v2 (A4, 투트랙 에디션) |
 | `assets/gpt-knowledge-kids-ai-20.md` | 20편 통합 GPT 지식 파일 |
+| `worksheets.json` | 웹 학습지 데이터 — 20편 × 3레벨 × 3문항(180문항), 트랙 A/B 미션, 스티커·별 (videos.json과 같은 루트 경로) |
+| `css/worksheets.css` | 웹 학습지(오버레이 시트·퀴즈·도장판·인쇄 A4) 스타일 — peca-school.css 다음에 로드 |
+| `js/worksheets.js` | 웹 학습지 동작 — 레벨·프로필(`별1`/`별2`/`별3`)·진도 `localStorage` 저장, 인쇄 요약 |
 | `.nojekyll` | GitHub Pages의 Jekyll 처리 비활성화 |
 
 ## 편 순서
@@ -31,6 +34,12 @@
 - `main`과 `gh-pages`는 같은 내용을 유지합니다. 파일을 수정한 뒤에는 두 브랜치에 모두 push하거나,
   저장소 Settings → Pages → Source를 `main / (root)`로 바꿔 주세요.
 - 브랜드·허브 수정 후에도 두 브랜치를 함께 push한다.
+
+## 웹 학습지 (2026-12-24)
+- 편 상세의 `📝 이 편 학습지 풀기`, 상단바·사이드바·허브 카드 ⑤에서 학습지를 엽니다.
+- 데이터는 `worksheets.json`(정적 파일, `fetch('./worksheets.json')`)을 읽습니다.
+- 레벨(Lv.1 새싹 / Lv.2 줄기 / Lv.3 열매)과 프로필(별1·별2·별3 또는 직접 입력한 별명), 진도·별은 브라우저 `localStorage`(키 `pecaSchool.worksheets.v1`)에만 저장하며 서버로 보내지 않습니다.
+- 3문항을 마치면 `#FFDF48` 별 1개와 스티커가 20편 도장판에 붙고, `🖨 인쇄하기`로 A4 1장 요약을 출력합니다.
 
 ## 유튜브 영상 연결하기
 
